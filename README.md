@@ -8,6 +8,11 @@ Built as a portfolio project to demonstrate: classical ML on tabular
 data, LangGraph multi-agent orchestration, and production 
 deployment/monitoring.
 
+## Live Demo
+API: https://fraud-detection-platform-production.up.railway.app/health
+
+Docs: https://fraud-detection-platform-production.up.railway.app/docs
+
 ---
 
 ## Architecture
@@ -77,6 +82,4 @@ Streamlit monitoring dashboard
 | Dashboard | Streamlit + Plotly |
 
 
-## Live Demo
-API: https://fraud-detection-platform-production.up.railway.app/health
-Docs: https://fraud-detection-platform-production.up.railway.app/docs
+
