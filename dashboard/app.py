@@ -4,6 +4,10 @@ import pandas as pd
 import os
 import json
 
+API_URL = "https://fraud-detection-platform-production.up.railway.app"
+
+
+
 #Page config
 
 st.set_page_config(
@@ -174,7 +178,7 @@ if st.button("Run fraud check", type="primary"):
 
     try:
         response = requests.post(
-            "http://127.0.0.1:8000/predict",
+            f"{API_URL}/predict",
             json=payload,
             timeout=30
         )
