@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pynb
+notebooks/
+.git/
+*.log
+data/raw/
+data/processed/X_test.parquet
+data/processed/Y_train.parquet
+data/processed/Y_test.parquet
+
