@@ -75,3 +75,8 @@ Streamlit monitoring dashboard
 | API | FastAPI + uvicorn |
 | Containerization | Docker |
 | Dashboard | Streamlit + Plotly |
+
+
+## Live Demo
+API: https://fraud-detection-platform-production.up.railway.app/health
+Docs: https://fraud-detection-platform-production.up.railway.app/docs
