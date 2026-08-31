@@ -7,9 +7,6 @@ data/raw/
 # Processed data — reproducible from raw, no need to push
 notebooks/data/processed/
 
-# Model files — too large for GitHub free tier (100MB limit)
-notebooks/data/models/
-
 # Python cache
 __pycache__/
 *.pyc
