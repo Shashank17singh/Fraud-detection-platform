@@ -47,7 +47,7 @@ print("Graph ready...")
 
 #Load feature columns so we know what the model expects
 bundle = joblib.load(os.path.join(DATA_DIR,"models","xgboost_production.pkl"))
-FEATURE_COLS = bundle['model'].get_booster.feature_names
+FEATURE_COLS = bundle['model'].get_booster().feature_names
 
 
 
