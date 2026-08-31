@@ -46,9 +46,8 @@ fraud_graph = build_fraud_graph()
 print("Graph ready...")
 
 #Load feature columns so we know what the model expects
-x_sample = pd.read_parquet(TRAINER_PATH)
-FEATUR_COLS = x_sample.columns.tolist()
-del x_sample
+bundle = joblib.load(os.path.join(DATA_DIR,"models","xgboost_production.pkl"))
+FEATURE_COLS = bundle['model'].get_booster.feature_names
 
 
 
@@ -107,7 +106,7 @@ def predict(request: TransactionRequest):
         # Align incoming features to models expected column order
         # Missing features get filled with 0.
 
-        feature_row = {col: request.features.get(col,0) for col in FEATUR_COLS}
+        feature_row = {col: request.features.get(col,0) for col in FEATURE_COLS}
 
         initial_state = {
             "transaction_id": request.transaction_id,

@@ -14,7 +14,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY api/ ./api/
 COPY notebooks/data/models/ ./data/models/
-COPY notebooks/data/processed/X_train.parquet ./data/processed/X_train.parquet
 COPY notebooks/data/model_results/ ./data/model_results/
 
 ENV PYTHONPATH=/app

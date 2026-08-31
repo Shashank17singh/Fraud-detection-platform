@@ -30,9 +30,8 @@ EXPLAINER = joblib.load(EXPLAINER_PATH)
 
 
 
-_sample = pd.read_parquet(TRAIN_PATH)
+FEATURE_COLS = MODEL.get_booster().feature_names
 
-FEATURE_COLS  = _sample.columns.tolist()
 
 
 def _encode_features(tx_data: dict)-> dict:
