@@ -16,6 +16,7 @@ COPY api/ ./api/
 COPY notebooks/data/models/ ./data/models/
 COPY notebooks/data/model_results/ ./data/model_results/
 
+
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1

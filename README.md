@@ -8,11 +8,6 @@ Built as a portfolio project to demonstrate: classical ML on tabular
 data, LangGraph multi-agent orchestration, and production 
 deployment/monitoring.
 
-## Live Demo
-API: https://fraud-detection-platform-production.up.railway.app/health
-
-Docs: https://fraud-detection-platform-production.up.railway.app/docs
-
 ---
 
 ## Architecture
@@ -81,5 +76,67 @@ Streamlit monitoring dashboard
 | Containerization | Docker |
 | Dashboard | Streamlit + Plotly |
 
+---
+
+## Project Structure
+
+fraud-detection-platform/
+├── data/
+│ ├── raw/ # original IEEE-CIS CSVs
+│ └── processed/ # engineered, split, balanced data
+├── notebooks/
+│ ├── 01_eda.ipynb
+│ ├── 02_preprocessing.ipynb
+│ ├── 03_model.ipynb
+│ ├── 04_shap.ipynb
+│ └── 05_agents.ipynb
+├── src/
+│ ├── data/
+│ │ ├── features.py # feature engineering
+│ │ └── preprocessing.py # split, encode, SMOTE
+│ ├── models/
+│ │ ├── train.py # XGBoost + Optuna
+│ │ └── evaluate.py # metrics + logging
+│ ├── explainability/
+│ │ └── shap_explainer.py
+│ └── agents/
+│ ├── state.py # shared state schema
+│ ├── nodes.py # 4 agent nodes
+│ └── graph.py # LangGraph state graph
+├── api/
+│ └── main.py # FastAPI app
+├── dashboard/
+│ └── app.py # Streamlit dashboard
+├── docker/
+│ └── Dockerfile
+├── requirements.txt
+└── README.md
 
 
+
+---
+
+## Setup
+
+**1 — Clone and install:**
+```bash
+git clone <repo-url>
+cd fraud-detection-platform
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+```
+
+**2 — Download dataset:**
+
+Download IEEE-CIS Fraud Detection from Kaggle:
+`https://www.kaggle.com/c/ieee-fraud-detection`
+
+Place files in `data/raw/`:
+
+data/raw/train_transaction.csv
+data/raw/train_identity.csv
+
+## Live Demo
+API: https://fraud-detection-platform-production.up.railway.app/health
+Docs: https://fraud-detection-platform-production.up.railway.app/docs
