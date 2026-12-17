@@ -14,13 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 st.set_page_config(
     page_title="Fraud detection Dashboard",
-    page_icon="🔍",
     layout="wide"
 )
 
 #Header 
 
-st.title("🔍 Fraud Detection Monitoring Dashboard")
+st.title("Fraud Detection Monitoring Dashboard")
 st.markdown("Model evaluation and live scoring for the multi-agent fraud detection project")
 st.divider()
 
@@ -175,8 +174,7 @@ if st.button("Run fraud check", type="primary"):
     except Exception as exc:
         st.error(f"Prediction failed. {getattr(exc, 'detail', str(exc))}")
     else:
-        icons = {"approve": "✅", "flag": "⚠️", "deny": "🚨"}
-        st.markdown(f"### {icons.get(result.decision, '❓')} Decision: `{result.decision.upper()}`")
+        st.markdown(f"### Decision: `{result.decision.upper()}`")
         col1, col2, col3 = st.columns(3)
         col1.metric("Fraud Probability", f"{result.fraud_probability:.4f}")
         col2.metric("Risk Level", result.risk_level.upper())
