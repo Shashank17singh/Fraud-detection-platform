@@ -140,3 +140,14 @@ data/raw/train_identity.csv
 ## Live Demo
 API: https://fraud-detection-platform-production.up.railway.app/health
 Docs: https://fraud-detection-platform-production.up.railway.app/docs
+
+## Streamlit viva demo
+
+The `viva-streamlit` branch runs Sparsh004's committed XGBoost model, SHAP explainer and LangGraph policy directly inside Streamlit. Use `dashboard/app.py` as the entry point and Python 3.12. The transaction tester uses sample inputs, with unspecified features filled with zero by the upstream inference code.
+
+To run a local copy from the repository root:
+
+```bash
+python -m pip install -r dashboard/requirements.txt
+python -m streamlit run dashboard/app.py
+```

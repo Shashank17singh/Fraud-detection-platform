@@ -114,7 +114,7 @@ def explainer_node(state: FraudDetectionState)-> dict:
             direction = "increased" if feat["shap_value"]>0 else "decreased"
             lines.append(
                 f"- {feat['feature']} (value: {feat['actual_value']})"
-                f"{direction} fraud score by {abs(feat['shap_value']): .3f}"
+                f" {direction} the model output by {abs(feat['shap_value']):.3f}"
             )
 
         explanation_text = (
@@ -127,7 +127,7 @@ def explainer_node(state: FraudDetectionState)-> dict:
         
         return{
             "explanation_text": explanation_text,
-            "shap_probability": explanation,
+            "shap_explanation": explanation,
         }
 
     except Exception as e:
@@ -161,7 +161,7 @@ def policy_node(state:FraudDetectionState)-> dict:
         requires_human =True
         reasoning=(
             f"Transaction denied. Fraud probability {fraud_prob:.4f}"
-            f"exceeds threshold  {THRESHOLD:.4f}. Flagged for human review."
+            f" meets or exceeds threshold {THRESHOLD:.4f}. Flagged for human review."
 
         )
 

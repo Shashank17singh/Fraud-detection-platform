@@ -13,7 +13,7 @@ class FraudDetectionState(TypedDict):
     fraud_probability: Optional[float]
     risk_level: Optional[str]
 
-    shap_probability: Optional[dict]
+    shap_explanation: Optional[dict]
     explanation_text: Optional[str]
 
     decision: Optional[str]

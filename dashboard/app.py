@@ -1,10 +1,12 @@
 # pyrefly: ignore [missing-import]
 import streamlit as st
 import pandas as pd
-import os
 import json
+import os
+import sys
+from pathlib import Path
 
-API_URL = "https://fraud-detection-platform-production.up.railway.app"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 
@@ -18,8 +20,8 @@ st.set_page_config(
 
 #Header 
 
-st.title("🔍 Fraud Detection Monitoring Dahboard")
-st.markdown("Real-time monitoring of the multi-agent fraud detection system")
+st.title("🔍 Fraud Detection Monitoring Dashboard")
+st.markdown("Model evaluation and live scoring for the multi-agent fraud detection project")
 st.divider()
 
 #Load decision log
@@ -61,8 +63,7 @@ with col2:
 with col3:
     st.metric(
         label = "Recall",
-        value ="48.45%",
-        delta="+16.92 vs baseline"
+        value ="48.40%"
     )
 
 with col4:
@@ -138,7 +139,7 @@ if not df.empty:
 
 st.divider()
 st.subheader("Live Transaction Tester")
-st.markdown("Send a real transaction through the fraud detection pipeline")
+st.caption("Use sample transaction features. The original inference path fills unspecified model inputs with zero. The result is for demonstration.")
 
 
 col1, col2 = st.columns(2)
@@ -147,8 +148,6 @@ with col1:
     transaction_id = st.text_input("Transaction ID", value = "TX_TEST_001")
     transaction_amt = st.number_input("Transaction amount ", min_value=0.0,max_value=100.0, step=10.0)
     card1 = st.number_input("Card1", value=1000.0)
-    p_email = st.selectbox("P_emaildomain",["gmail.com","yahoo.com", 
-                                     "hotmail.com", "unknown"])
 
 
 with col2:
@@ -159,66 +158,35 @@ with col2:
 
 
 if st.button("Run fraud check", type="primary"):
-    import requests
-
     features = {
-        "TransactionAmt":  transaction_amt,
-        "card1":           card1,
-        "C13":             c13,
-        "C14":             c14,
-        "V258":            v258,
-        "V317":            v317,
-        "P_emaildomain":   p_email,
-    }
-
-    payload = {
-        "transaction_id": transaction_id,
-        "features": features
+        "TransactionAmt": transaction_amt,
+        "card1": card1,
+        "C13": c13,
+        "C14": c14,
+        "V258": v258,
+        "V317": v317,
     }
 
     try:
-        response = requests.post(
-            f"{API_URL}/predict",
-            json=payload,
-            timeout=30
-        )
+        with st.spinner("Scoring transaction and computing explanations…"):
+            from api.main import TransactionRequest, predict
 
-        if response.status_code == 200:
-            result = response.json()
-
-            # Decision color coding
-            decision_color = {
-                "approve": "✅",
-                "flag":    "⚠️",
-                "deny":    "🚨"
-            }.get(result["decision"], "❓")
-
-            st.markdown(f"### {decision_color} Decision: "
-                        f"`{result['decision'].upper()}`")
-
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                st.metric("Fraud Probability",
-                          f"{result['fraud_probability']:.4f}")
-            with col2:
-                st.metric("Risk Level", result["risk_level"].upper())
-            with col3:
-                st.metric("Requires Human Review",
-                          "Yes" if result["requires_human"] else "No")
-
-            st.markdown("**Policy Reasoning:**")
-            st.info(result["policy_reasoning"])
-
-            st.markdown("**SHAP Explanation:**")
-            st.code(result["explanation"])
-
-        else:
-            st.error(f"API error: {response.status_code} — "
-                     f"{response.json().get('detail', 'unknown error')}")
-
-    except requests.exceptions.ConnectionError:
-        st.error("Cannot connect to API. Make sure uvicorn is running "
-                 "on port 8000.")
+            result = predict(TransactionRequest(transaction_id=transaction_id, features=features))
+    except Exception as exc:
+        st.error(f"Prediction failed. {getattr(exc, 'detail', str(exc))}")
+    else:
+        icons = {"approve": "✅", "flag": "⚠️", "deny": "🚨"}
+        st.markdown(f"### {icons.get(result.decision, '❓')} Decision: `{result.decision.upper()}`")
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Fraud Probability", f"{result.fraud_probability:.4f}")
+        col2.metric("Risk Level", result.risk_level.upper())
+        col3.metric("Requires Human Review", "Yes" if result.requires_human else "No")
+        st.markdown("**Policy reasoning**")
+        st.info(result.policy_reasoning)
+        st.markdown("**SHAP explanation**")
+        st.code(result.explanation)
+        for error in result.errors:
+            st.warning(str(error))
 
 
 # Metric deep dive
