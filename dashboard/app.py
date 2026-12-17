@@ -12,13 +12,12 @@ API_URL = "https://fraud-detection-platform-production.up.railway.app"
 
 st.set_page_config(
     page_title="Fraud detection Dashboard",
-    page_icon="🔍",
     layout="wide"
 )
 
 #Header 
 
-st.title("🔍 Fraud Detection Monitoring Dahboard")
+st.title("Fraud Detection Monitoring Dahboard")
 st.markdown("Real-time monitoring of the multi-agent fraud detection system")
 st.divider()
 
@@ -186,15 +185,7 @@ if st.button("Run fraud check", type="primary"):
         if response.status_code == 200:
             result = response.json()
 
-            # Decision color coding
-            decision_color = {
-                "approve": "✅",
-                "flag":    "⚠️",
-                "deny":    "🚨"
-            }.get(result["decision"], "❓")
-
-            st.markdown(f"### {decision_color} Decision: "
-                        f"`{result['decision'].upper()}`")
+            st.markdown(f"### Decision: `{result['decision'].upper()}`")
 
             col1, col2, col3 = st.columns(3)
             with col1:
