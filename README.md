@@ -1,6 +1,6 @@
 # Agentic Credit Risk & Fraud Detection Platform
 
-A production-grade fraud detection system combining classical ML with 
+An academic fraud detection prototype combining classical ML with 
 a multi-agent LangGraph orchestration pipeline, SHAP explainability, 
 and a real-time monitoring dashboard.
 
@@ -9,6 +9,13 @@ data, LangGraph multi-agent orchestration, and production
 deployment/monitoring.
 
 ---
+
+## Verified scope and validation
+
+- **Functional / data scope:** This is a group-project copy; the standalone economic-fraud news classifier is the separately documented contribution. The [saved transaction model log](notebooks/data/model_results/model_log.json) records a confusion-matrix test total of **118,108 transactions**.
+- **Recorded performance:** The logged tuned XGBoost run at threshold 0.2161 reports **0.907 ROC-AUC**, **0.5758 PR-AUC**, 69.88% precision, 48.40% recall and 0.5719 F1. These are group-project offline results, not individual-contribution or live performance claims.
+- **Automated validation:** No dedicated automated test suite or completed CI test run was located in this snapshot. No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** The original raw dataset and deployment load results are not included; no production capacity or code coverage is claimed.
 
 ## Architecture
 
