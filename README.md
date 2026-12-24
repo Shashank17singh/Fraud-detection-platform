@@ -63,8 +63,8 @@ Streamlit monitoring dashboard
 
 **Key findings from EDA:**
 - Fraud rate: 3.5% overall, ranging 2%–4.8% over 185 days (non-stationary)
-- 214 columns with >50% missing values — handled with missingness flags
-- TransactionAmt alone is a weak signal — fraud blends in on amount
+- 214 columns with >50% missing values: handled with missingness flags
+- TransactionAmt alone is a weak signal: fraud blends in on amount
 - 4 of 6 engineered behavioral features appear in SHAP top 20
 
 ---
@@ -125,7 +125,7 @@ fraud-detection-platform/
 
 ## Setup
 
-**1 — Clone and install:**
+**1: Clone and install:**
 ```bash
 git clone <repo-url>
 cd fraud-detection-platform
@@ -134,7 +134,7 @@ venv\Scripts\activate        # Windows
 pip install -r requirements.txt
 ```
 
-**2 — Download dataset:**
+**2: Download dataset:**
 
 Download IEEE-CIS Fraud Detection from Kaggle:
 `https://www.kaggle.com/c/ieee-fraud-detection`
